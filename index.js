@@ -45,3 +45,30 @@ const bookStore = {
 
 // Write your code here!
 
+// 1. Update Existing Element — set the page header to the bookstore's name
+const bookStoreTitle = document.getElementById('header');
+bookStoreTitle.textContent = bookStore.name;
+
+// 2. Create New Elements — build a list item for each book in the catalog
+const bookList = document.getElementById('book-list');
+
+bookStore.books.forEach((book) => {
+  const bookContainer = document.createElement('li');
+
+  const bookTitle = document.createElement('h3');
+  bookTitle.textContent = book.title;
+
+  const bookAuthor = document.createElement('p');
+  bookAuthor.textContent = book.author;
+
+  const bookImage = document.createElement('img');
+  bookImage.src = book.imageUrl;
+
+  bookContainer.append(bookTitle, bookAuthor, bookImage);
+  bookList.append(bookContainer);
+});
+
+// 3. BONUS: Delete Element — remove the example placeholder book
+const deleteThis = document.getElementById('delete-this');
+deleteThis.remove();
+
